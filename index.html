@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Modern Portfolio</title>
+
+  <!-- Remix Icon -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet" />
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+  tailwind.config = {
+    darkMode: 'class'
+  }
+</script>
+  <!-- Scroll Reveal -->
+  <script src="https://unpkg.com/scrollreveal"></script>
+
+  <style>
+    body {
+      overflow-x: hidden;
+    }
+
+    .glow {
+      box-shadow: 0 0 25px rgba(34, 211, 238, 0.4);
+    }
+
+    .nav-link.active {
+      color: #22d3ee;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-black dark:bg-gradient-to-b dark:from-black dark:via-zinc-950 dark:to-black dark:text-white transition-all duration-300">
+  <!-- ================= SCROLL PROGRESS BAR ================= -->
+
+  <div id="progress-bar"
+    class="fixed top-0 left-0 h-1 bg-cyan-400 z-[999] w-0 duration-200">
+  </div>
+
+  <!-- ================= NAVBAR ================= -->
+<nav class="fixed top-0 left-0 w-full 
+  bg-white/80 text-black 
+  dark:bg-black/70 dark:text-white 
+  backdrop-blur-md z-50 border-b border-zinc-800">
+
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+      <!-- Logo -->
+
+      <h1 class="text-2xl font-bold text-cyan-400">
+    PORTFOLIO </h1>
+
+      <!-- Desktop Menu -->
+
+      <ul class="hidden md:flex items-center gap-8 text-lg font-medium">
+
+        <li>
+          <a href="#home" class="nav-link active hover:text-cyan-400 duration-300">
+            Home
+          </a>
+        </li>
+
+        <li>
+          <a href="#about" class="nav-link hover:text-cyan-400 duration-300">
+            About
+          </a>
+        </li>
+
+        <li>
+          <a href="#projects" class="nav-link hover:text-cyan-400 duration-300">
+            Projects
+          </a>
+        </li>
+
+        <li>
+          <a href="#skills" class="nav-link hover:text-cyan-400 duration-300">
+            Skills
+          </a>
+        </li>
+
+        <li>
+          <a href="#contact" class="nav-link hover:text-cyan-400 duration-300">
+            Contact
+          </a>
+        </li>
+
+      </ul>
+<button onclick="toggleDark()"
+  class="ml-4 px-4 py-2 rounded-xl border border-zinc-600 text-sm hover:bg-zinc-800 transition">
+
+  🌙 / ☀️
+
+</button>
+     <!-- Mobile Menu Button - এখন সবসময় দেখাবে -->
+      <div class="text-3xl cursor-pointer" id="menu-btn">
+        <i class="ri-menu-line"></i>
+      </div>
+
+    </div>
+
+       <!-- Mobile Menu -->
+    <div id="mobile-menu" 
+         class="hidden bg-white dark:bg-zinc-900 
+                text-black dark:text-white 
+                px-6 py-6 space-y-5 text-lg border-t 
+                border-zinc-200 dark:border-zinc-700">
+
+      <a href="#home" class="block py-3 hover:text-cyan-400">Home</a>
+      <a href="#about" class="block py-3 hover:text-cyan-400">About</a>
+      <a href="#projects" class="block py-3 hover:text-cyan-400">Projects</a>
+      <a href="#skills" class="block py-3 hover:text-cyan-400">Skills</a>
+      <a href="#contact" class="block py-3 hover:text-cyan-400">Contact</a>
+
+      <!-- Dark Mode Toggle Button in Mobile Menu -->
+      <div class="pt-4 border-t border-zinc-200 dark:border-zinc-700">
+        <button onclick="toggleDark()" 
+          class="w-full flex items-center justify-center gap-3 
+                 bg-zinc-100 dark:bg-zinc-800 
+                 hover:bg-zinc-200 dark:hover:bg-zinc-700 
+                 py-4 rounded-2xl text-lg font-medium transition">
+          <span id="mobile-theme-icon">🌙</span>
+          <span>Switch Theme</span>
+        </button>
+      </div>
+
+    </div>
+
+  </nav>
+
+ <!-- ================= HERO SECTION ================= -->
+<section id="home"
+  class="min-h-screen flex items-center relative overflow-hidden 
+  bg-white text-black 
+  dark:bg-[#0a0a0a] dark:text-white transition-all duration-300
+  pt-24 md:pt-32">
+
+  <!-- Background Glows -->
+  <div class="absolute w-[600px] h-[600px] bg-cyan-500/10 blur-[150px] rounded-full top-[-150px] left-[-150px]"></div>
+  <div class="absolute w-[500px] h-[500px] bg-purple-500/10 blur-[150px] rounded-full bottom-[-120px] right-[-120px]"></div>
+
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center w-full relative z-10">
+
+    <!-- Left Content -->
+    <div class="text-left">
+
+      <p class="text-cyan-400 text-xl mb-2">Hello, I'm</p>
+
+      <!-- NAME FIXED -->
+      <h1 class="text-6xl md:text-7xl font-bold text-gray-900 dark:text-white mb-3 leading-tight">
+        Sheikh Fahmida Zaman
+      </h1>
+
+      <!-- Typing -->
+      <h2 id="typing"
+        class="text-3xl md:text-5xl text-gray-700 dark:text-gray-300 font-semibold mb-6 h-[70px]">
+      </h2>
+
+      <p class="max-w-lg text-gray-700 dark:text-gray-300 text-lg leading-relaxed mb-10">
+        Passionate about building intelligent systems with
+        <span class="text-cyan-400">Machine Learning</span>,
+        <span class="text-purple-400">Deep Learning</span>, and
+        <span class="text-cyan-400">Web Technologies</span>.
+      </p>
+
+      <!-- Buttons -->
+      <div class="flex flex-wrap gap-4">
+
+        <a href="#contact"
+          class="bg-cyan-400 hover:bg-cyan-300 text-black px-8 py-4 rounded-2xl font-semibold transition-all duration-300 text-lg">
+          Contact Me
+        </a>
+
+        <a href="#projects"
+          class="border border-gray-400 dark:border-white/30 hover:border-cyan-400 hover:bg-white/10 text-black dark:text-white px-8 py-4 rounded-2xl font-medium transition-all duration-300 text-lg">
+          View My Projects
+        </a>
+
+      </div>
+
+      <!-- Social Links -->
+      <div class="flex gap-6 mt-12">
+
+        <a href="https://github.com/fahmidajothy123-bitw" 
+          class="text-gray-500 dark:text-gray-400 hover:text-cyan-400 transition-colors text-3xl">
+          <i class="ri-github-fill"></i>
+        </a>
+
+        <a href="https://linkedin.com/in/fahmida" target="_blank"
+          class="text-gray-500 dark:text-gray-400 hover:text-cyan-400 transition-colors text-3xl">
+          <i class="ri-linkedin-box-fill"></i>
+        </a>
+
+        <a href="https://www.facebook.com/share/1bD38JFSWH/"
+          class="text-gray-500 dark:text-gray-400 hover:text-cyan-400 transition-colors text-3xl">
+          <i class="ri-facebook-circle-fill"></i>
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- Right Side -->
+    <div class="flex justify-center md:justify-end">
+
+      <div id="profile-card"
+        class="relative w-80 h-80 md:w-[420px] md:h-[420px] transition-transform duration-200">
+
+        <div
+          class="w-full h-full rounded-full border-4 border-cyan-400/80 p-3 bg-gray-100 dark:bg-gray-900 shadow-2xl shadow-cyan-500/40 overflow-hidden">
+
+          <img src="me.jpeg"
+            class="w-full h-full object-cover rounded-full">
+
+        </div>
+
+        <div class="absolute -inset-6 rounded-full border border-cyan-400/20 -z-10"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+<!-- ================= ABOUT SECTION ================= -->
+<section id="about" class="min-h-screen flex items-center px-6 py-24 bg-white text-black dark:bg-zinc-950 dark:text-white">
+
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+
+    <!-- Left Side Image -->
+    <div class="flex justify-center">
+      <div class="relative">
+        <img 
+          src="me.jpeg" 
+          alt="Fahmida Zaman"
+          class="rounded-3xl w-[380px] h-[480px] object-cover border-4 border-cyan-400 shadow-2xl shadow-cyan-500/30">
+        
+        <div class="absolute -bottom-6 -right-6 bg-zinc-900 border border-cyan-400 rounded-2xl px-6 py-4 text-center">
+          <p class="text-cyan-400 font-semibold text-sm">Open to Collaboration</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side Content -->
+    <div class="space-y-8">
+
+      <div>
+        <h2 class="text-5xl font-bold mb-6">About Me</h2>
+        <h3 class="text-3xl text-cyan-400 font-semibold">ML & AI Researcher + Web Developer</h3>
+      </div>
+
+      <!-- FIXED TEXT COLORS -->
+      <p class="text-black dark:text-gray-300 leading-relaxed text-lg">
+        I am a passionate <span class="text-cyan-500 dark:text-cyan-400">Machine Learning and AI Researcher</span> with a strong foundation in building intelligent systems. 
+        Alongside my research work, I love creating beautiful and responsive websites using modern web technologies.
+      </p>
+
+      <p class="text-black dark:text-gray-400 leading-relaxed text-lg">
+        Previously, I have developed multiple modern and fully responsive web projects using 
+        <span class="text-cyan-500 dark:text-cyan-400 font-medium">HTML, CSS, Tailwind CSS, and JavaScript</span>. 
+        This combination of AI expertise and frontend development skills allows me to build both intelligent backends and elegant user interfaces.
+      </p>
+
+    
+
+      <!-- Tech Mention -->
+      <div class="pt-4">
+        <p class="text-black dark:text-gray-400 mb-3">Technologies I work with:</p>
+        <div class="flex flex-wrap gap-3">
+
+          <span class="bg-zinc-200 dark:bg-zinc-800 text-cyan-600 dark:text-cyan-300 text-sm px-4 py-2 rounded-full">Python</span>
+          <span class="bg-zinc-200 dark:bg-zinc-800 text-cyan-600 dark:text-cyan-300 text-sm px-4 py-2 rounded-full">PyTorch</span>
+          <span class="bg-zinc-200 dark:bg-zinc-800 text-cyan-600 dark:text-cyan-300 text-sm px-4 py-2 rounded-full">Tailwind CSS</span>
+          <span class="bg-zinc-200 dark:bg-zinc-800 text-cyan-600 dark:text-cyan-300 text-sm px-4 py-2 rounded-full">HTML / CSS</span>
+          <span class="bg-zinc-200 dark:bg-zinc-800 text-cyan-600 dark:text-cyan-300 text-sm px-4 py-2 rounded-full">JavaScript</span>
+
+        </div>
+      </div>
+
+      <a href="#contact" 
+         class="inline-block mt-6 bg-cyan-500 text-black px-9 py-4 rounded-2xl font-semibold hover:bg-cyan-400 transition-all duration-300 text-lg">
+        Get In Touch
+      </a>
+
+    </div>
+
+  </div>
+</section>
+<!-- ================= STICKY PROJECTS SECTION ================= -->
+
+<section id="projects"
+class="bg-white dark:bg-black text-black dark:text-white py-32 px-6 overflow-hidden">
+
+  <div class="max-w-7xl mx-auto">
+
+    <!-- Heading -->
+    <div class="mb-24 text-center">
+
+      <h2 class="text-5xl md:text-6xl font-bold">
+        Featured Projects
+      </h2>
+
+      <p class="text-gray-500 dark:text-gray-400 mt-6 text-lg">
+        Selected works & development projects
+      </p>
+
+    </div>
+
+    <!-- ================= PROJECT 1 ================= -->
+
+<div class="grid md:grid-cols-2 gap-20 items-start min-h-screen">
+      <!-- LEFT CONTENT -->
+      <div class="md:sticky md:top-32 self-start">
+
+        <p class="text-cyan-400 text-lg mb-4 font-semibold">
+          01
+        </p>
+
+        <h3 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+          Flower Store Website
+        </h3>
+
+        <p class="text-gray-600 dark:text-gray-400 leading-8 text-lg mb-8">
+          Responsive flower e-commerce website with
+          product gallery, shopping cart,
+          checkout system, and elegant UI design.
+        </p>
+
+        <!-- Tech Stack -->
+        <div class="flex flex-wrap gap-3 mb-10">
+
+          <span class="px-4 py-2 rounded-full bg-zinc-200 dark:bg-zinc-800">
+            HTML
+          </span>
+
+          <span class="px-4 py-2 rounded-full bg-zinc-200 dark:bg-zinc-800">
+            CSS
+          </span>
+
+          <span class="px-4 py-2 rounded-full bg-zinc-200 dark:bg-zinc-800">
+            JavaScript
+          </span>
+
+          <span class="px-4 py-2 rounded-full bg-zinc-200 dark:bg-zinc-800">
+            PHP
+          </span>
+
+        </div>
+
+        <!-- Button -->
+        <a href="https://github.com/fahmidajothy123-bit/flower-store-website"
+          target="_blank"
+          class="inline-block bg-cyan-400 hover:bg-cyan-300 text-black px-8 py-4 rounded-2xl font-semibold transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(34,211,238,0.3)]">
+
+          View Project
+
+        </a>
+
+      </div>
+
+      <!-- RIGHT IMAGE -->
+      <div>
+
+        <div
+          class="rounded-[40px] overflow-hidden border border-zinc-800 shadow-2xl hover:scale-[1.02] duration-800 bg-zinc-900">
+
+          <img src="flower.jpg"
+            class="w-full h-full object-cover">
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ================= PROJECT 2 ================= -->
+
+<div class="grid md:grid-cols-2 gap-20 items-start min-h-screen">
+      <!-- LEFT CONTENT -->
+      <div class="md:sticky md:top-32 self-start">
+
+        <p class="text-purple-400 text-lg mb-4 font-semibold">
+          02
+        </p>
+
+        <h3 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+          Hostel Management System
+        </h3>
+
+        <p class="text-gray-600 dark:text-gray-400 leading-8 text-lg mb-8">
+          Full-featured hostel management platform with
+          student registration, room allocation,
+          fee management, and admin dashboard.
+        </p>
+
+        <!-- Tech Stack -->
+        <div class="flex flex-wrap gap-3 mb-10">
+
+          <span class="px-4 py-2 rounded-full bg-zinc-200 dark:bg-zinc-800">
+            HTML
+          </span>
+
+          <span class="px-4 py-2 rounded-full bg-zinc-200 dark:bg-zinc-800">
+            CSS
+          </span>
+
+          <span class="px-4 py-2 rounded-full bg-zinc-200 dark:bg-zinc-800">
+            JavaScript
+          </span>
+
+          <span class="px-4 py-2 rounded-full bg-zinc-200 dark:bg-zinc-800">
+            PHP
+          </span>
+
+          <span class="px-4 py-2 rounded-full bg-zinc-200 dark:bg-zinc-800">
+            MySQL
+          </span>
+
+        </div>
+
+        <!-- Button -->
+        <a href="https://github.com/fahmidajothy123-bit/Hostel-Mangement"
+          target="_blank"
+          class="inline-block bg-cyan-400 hover:bg-cyan-300 text-black px-8 py-4 rounded-2xl font-semibold transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(34,211,238,0.3)]">
+
+          View Project
+
+        </a>
+
+      </div>
+
+      <!-- RIGHT IMAGE -->
+      <div>
+
+        <div
+          class="rounded-[40px] overflow-hidden border border-zinc-800 shadow-2xl hover:scale-[1.02] duration-700 bg-zinc-900">
+
+          <img src="hostel.jpg"
+            class="w-full h-full object-cover">
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ================= PROJECT 3 ================= -->
+
+<div class="grid md:grid-cols-2 gap-20 items-start min-h-screen">
+      <!-- LEFT CONTENT -->
+      <div class="md:sticky md:top-32 self-start">
+
+        <p class="text-cyan-400 text-lg mb-4 font-semibold">
+          03
+        </p>
+
+        <h3 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+          Course Material Management System
+        </h3>
+
+        <p class="text-gray-600 dark:text-gray-400 leading-8 text-lg mb-8">
+          Online platform for managing course materials,
+          assignments, resources, authentication,
+          and academic workflow systems.
+        </p>
+
+        <!-- Tech Stack -->
+        <div class="flex flex-wrap gap-3 mb-10">
+
+          <span class="px-4 py-2 rounded-full bg-zinc-200 dark:bg-zinc-800">
+            HTML
+          </span>
+
+          <span class="px-4 py-2 rounded-full bg-zinc-200 dark:bg-zinc-800">
+            CSS
+          </span>
+
+          <span class="px-4 py-2 rounded-full bg-zinc-200 dark:bg-zinc-800">
+            JavaScript
+          </span>
+
+          <span class="px-4 py-2 rounded-full bg-zinc-200 dark:bg-zinc-800">
+            PHP
+          </span>
+
+          <span class="px-4 py-2 rounded-full bg-zinc-200 dark:bg-zinc-800">
+            MySQL
+          </span>
+
+        </div>
+
+        <!-- Button -->
+        <a href="https://github.com/fahmidajothy123-bit/Course-Material-Management-System"
+          target="_blank"
+          class="inline-block bg-cyan-400 hover:bg-cyan-300 text-black px-8 py-4 rounded-2xl font-semibold transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(34,211,238,0.3)]">
+
+          View Project
+
+        </a>
+
+      </div>
+
+      <!-- RIGHT IMAGE -->
+      <div>
+
+        <div
+          class="rounded-[40px] overflow-hidden border border-zinc-800 shadow-2xl hover:scale-[1.02] duration-500 bg-zinc-900">
+
+          <img src="course.jpg"
+            class="w-full h-full object-cover">
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+<!-- ================= RESEARCH SECTION ================= -->
+
+<section id="research"
+class="bg-white dark:bg-zinc-950 text-black dark:text-white py-32 px-6">
+
+  <div class="max-w-7xl mx-auto">
+
+    <!-- Heading -->
+    <div class="text-center mb-24">
+
+      <h2 class="text-5xl md:text-6xl font-bold">
+        Research Work
+      </h2>
+
+      <p class="text-gray-500 dark:text-gray-400 mt-6 text-lg">
+        Research interests, publications & ongoing works
+      </p>
+
+    </div>
+
+    <!-- Research Card -->
+    <div
+      class="bg-zinc-100 dark:bg-zinc-900/70 border border-zinc-300 dark:border-zinc-800 rounded-[40px] p-10 md:p-14 shadow-2xl hover:border-cyan-400 transition-all duration-500">
+
+      <!-- Top -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-10">
+
+        <div>
+
+          <p class="text-cyan-500 dark:text-cyan-400 font-semibold mb-3">
+            Research Project • 2026
+          </p>
+
+          <h3 class="text-3xl md:text-4xl font-bold leading-tight">
+            Fake News Detection using RoBERTa and Enhanced Graph Convolutional Networks
+          </h3>
+
+        </div>
+
+        <!-- Status -->
+        <div
+          class="bg-cyan-400/10 border border-cyan-400 text-cyan-500 dark:text-cyan-300 px-6 py-3 rounded-2xl h-fit">
+
+          Ongoing Research
+
+        </div>
+
+      </div>
+
+      <!-- Abstract -->
+      <p class="text-gray-700 dark:text-gray-400 leading-8 text-lg mb-10">
+
+        This research focuses on improving fake news detection accuracy
+        using transformer-based language models and graph neural networks.
+        The proposed hybrid framework combines contextual embeddings from
+        RoBERTa with Enhanced Graph Convolutional Networks (EGCN)
+        for capturing semantic and relational information efficiently.
+
+      </p>
+
+      <!-- Tags -->
+      <div class="flex flex-wrap gap-4 mb-10">
+
+        <span class="px-5 py-2 rounded-full bg-zinc-200 dark:bg-zinc-800">
+          NLP
+        </span>
+
+        <span class="px-5 py-2 rounded-full bg-zinc-200 dark:bg-zinc-800">
+          RoBERTa
+        </span>
+
+        <span class="px-5 py-2 rounded-full bg-zinc-200 dark:bg-zinc-800">
+          Graph Neural Network
+        </span>
+
+        <span class="px-5 py-2 rounded-full bg-zinc-200 dark:bg-zinc-800">
+          Deep Learning
+        </span>
+
+        <span class="px-5 py-2 rounded-full bg-zinc-200 dark:bg-zinc-800">
+          Fake News Detection
+        </span>
+
+      </div>
+
+      <!-- Research Button -->
+<a href="https://github.com/fahmidajothy123-bit/Fake-Review-Detection"
+   target="_blank"
+   class="inline-flex items-center gap-3
+          bg-cyan-400 hover:bg-cyan-300
+          text-black font-semibold
+          px-8 py-4 rounded-2xl
+          transition-all duration-300
+          hover:scale-105
+          shadow-[0_0_30px_rgba(34,211,238,0.35)]">
+
+  <i class="ri-github-fill text-2xl"></i>
+
+  View Research
+
+</a>
+
+    </div>
+
+  </div>
+
+</section>
+  <!-- ================= SKILLS SECTION ================= -->
+
+<section id="skills" class="min-h-screen px-6 py-24 bg-white text-black dark:bg-zinc-950 dark:text-white">
+
+  <h2 class="text-5xl font-bold text-center mb-20">
+    Skills
+  </h2>
+
+  <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-10">
+
+    <!-- Skill Card -->
+<div class="bg-zinc-100 dark:bg-zinc-900 p-10 rounded-3xl 
+border border-zinc-300 dark:border-zinc-800 
+transition-all duration-300 
+hover:-translate-y-3 hover:scale-[1.03] 
+hover:border-cyan-400 
+hover:shadow-2xl hover:shadow-cyan-500/20">
+
+      <i class="ri-brain-line text-5xl text-cyan-500 dark:text-cyan-400"></i>
+
+      <!-- FIXED -->
+<h3 class="text-2xl font-bold mt-6 mb-4 text-black dark:text-white">        Machine Learning
+      </h3>
+
+      <p class="text-black dark:text-gray-400 leading-7">
+        Scikit-learn, Pandas,
+        NumPy, TensorFlow,
+        PyTorch
+      </p>
+
+    </div>
+
+    <!-- Skill Card -->
+<div class="bg-zinc-100 dark:bg-zinc-900 p-10 rounded-3xl 
+border border-zinc-300 dark:border-zinc-800 
+transition-all duration-300 
+hover:-translate-y-3 hover:scale-[1.03] 
+hover:border-cyan-400 
+hover:shadow-2xl hover:shadow-cyan-500/20">
+
+      <i class="ri-code-s-slash-line text-5xl text-cyan-500 dark:text-cyan-400"></i>
+
+      <!-- FIXED -->
+<h3 class="text-2xl font-bold mt-6 mb-4 text-black dark:text-white">        Frontend
+      </h3>
+
+      <p class="text-black dark:text-gray-400 leading-7">
+        HTML, Tailwind CSS,
+        JavaScript, Responsive Design
+      </p>
+
+    </div>
+
+    <!-- Skill Card -->
+<div class="bg-zinc-100 dark:bg-zinc-900 p-10 rounded-3xl 
+border border-zinc-300 dark:border-zinc-800 
+transition-all duration-300 
+hover:-translate-y-3 hover:scale-[1.03] 
+hover:border-cyan-400 
+hover:shadow-2xl hover:shadow-cyan-500/20">
+
+      <i class="ri-database-2-line text-5xl text-cyan-500 dark:text-cyan-400"></i>
+
+      <!-- FIXED -->
+<h3 class="text-2xl font-bold mt-6 mb-4 text-black dark:text-white">        Data Mining
+      </h3>
+
+      <p class="text-black dark:text-gray-400 leading-7">
+        Apriori, FP-Growth,
+        Data Visualization,
+        Association Rule Mining
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- Profile Buttons -->
+  <div class="flex flex-wrap justify-center gap-6 mt-16">
+
+    <a href="https://www.kaggle.com/sheikhfahmidazamaan"
+       target="_blank"
+       class="border border-cyan-400 text-cyan-500 dark:text-cyan-400 px-6 py-3 rounded-xl hover:bg-cyan-400 hover:text-black duration-300 flex items-center gap-2">
+      <i class="ri-bar-chart-box-line"></i>
+      Kaggle
+    </a>
+
+    <a href="https://codeforces.com/profile/your-username"
+       target="_blank"
+       class="border border-cyan-400 text-cyan-500 dark:text-cyan-400 px-6 py-3 rounded-xl hover:bg-cyan-400 hover:text-black duration-300 flex items-center gap-2">
+      <i class="ri-code-box-line"></i>
+      Codeforces
+    </a>
+
+    <a href="https://atcoder.jp/users/c221205"
+       target="_blank"
+       class="border border-cyan-400 text-cyan-500 dark:text-cyan-400 px-6 py-3 rounded-xl hover:bg-cyan-400 hover:text-black duration-300 flex items-center gap-2">
+      <i class="ri-terminal-box-line"></i>
+      AtCoder
+    </a>
+
+  </div>
+
+</section>
+
+
+ <!-- ================= CONTACT SECTION ================= -->
+
+<section id="contact" class="min-h-screen flex items-center justify-center px-6 py-24 bg-white text-black dark:bg-black dark:text-white relative overflow-hidden">
+
+  <!-- Background Glow -->
+
+  <div class="absolute w-[400px] h-[400px] bg-cyan-500/10 blur-[120px] rounded-full top-0 left-0"></div>
+
+  <div class="absolute w-[400px] h-[400px] bg-purple-500/10 blur-[120px] rounded-full bottom-0 right-0"></div>
+
+  <!-- Main Container -->
+
+  <div
+    class="relative z-10 max-w-5xl w-full bg-white/5 backdrop-blur-xl border border-white/10 rounded-[40px] p-10 md:p-16 shadow-[0_0_40px_rgba(34,211,238,0.15)]">
+
+    <!-- Heading -->
+
+    <div class="text-center mb-14">
+
+      <h2 class="text-5xl md:text-6xl font-bold mb-6">
+        Let's Work Together 🚀
+      </h2>
+
+      <p class="text-gray-400 text-lg leading-8 max-w-2xl mx-auto">
+        Open for collaborations, research projects, internships,
+        and AI-based development opportunities.
+      </p>
+
+    </div>
+
+    <!-- Contact Cards -->
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <!-- Email -->
+
+      <a href="mailto:fahmidajothy123@gmail.com"
+        class="group bg-zinc-900/70 border border-zinc-800 rounded-3xl p-8 hover:border-cyan-400 hover:-translate-y-2 duration-500">
+
+        <div
+          class="w-16 h-16 rounded-2xl bg-cyan-400/10 flex items-center justify-center mb-6 group-hover:bg-cyan-400 duration-500">
+
+          <i class="ri-mail-line text-3xl text-cyan-400 group-hover:text-black"></i>
+
+        </div>
+
+        <h3 class="text-2xl font-bold mb-3">
+          Email
+        </h3>
+
+        <p class="text-gray-400">
+          fahmidajothy123@gmail.com
+        </p>
+
+      </a>
+
+      <!-- GitHub -->
+
+      <a href="https://github.com/fahmidajothy123-bit"
+        target="_blank"
+        class="group bg-zinc-900/70 border border-zinc-800 rounded-3xl p-8 hover:border-cyan-400 hover:-translate-y-2 duration-500">
+
+        <div
+          class="w-16 h-16 rounded-2xl bg-cyan-400/10 flex items-center justify-center mb-6 group-hover:bg-cyan-400 duration-500">
+
+          <i class="ri-github-line text-3xl text-cyan-400 group-hover:text-black"></i>
+
+        </div>
+
+        <h3 class="text-2xl font-bold mb-3">
+          GitHub
+        </h3>
+
+        <p class="text-gray-400">
+          https://github.com/fahmidajothy123-bit
+        </p>
+
+      </a>
+
+      <!-- LinkedIn -->
+
+      <a href="https://linkedin.com/in/fahmida"
+        target="_blank"
+        class="group bg-zinc-900/70 border border-zinc-800 rounded-3xl p-8 hover:border-cyan-400 hover:-translate-y-2 duration-500">
+
+        <div
+          class="w-16 h-16 rounded-2xl bg-cyan-400/10 flex items-center justify-center mb-6 group-hover:bg-cyan-400 duration-500">
+
+          <i class="ri-linkedin-box-line text-3xl text-cyan-400 group-hover:text-black"></i>
+
+        </div>
+
+        <h3 class="text-2xl font-bold mb-3">
+          LinkedIn
+        </h3>
+
+        <p class="text-gray-400">
+          linkedin.com/in/fahmida
+        </p>
+
+      </a>
+
+    </div>
+
+    <!-- Social Buttons -->
+
+    <div class="flex justify-center gap-6 mt-14 text-3xl">
+
+      <a href="https://github.com/fahmidajothy123-bit"
+        target="_blank"
+        class="w-14 h-14 rounded-full border border-zinc-700 flex items-center justify-center hover:bg-cyan-400 hover:text-black hover:border-cyan-400 duration-300">
+
+        <i class="ri-github-fill"></i>
+
+      </a>
+
+      <a href="https://linkedin.com/in/fahmida"
+        target="_blank"
+        class="w-14 h-14 rounded-full border border-zinc-700 flex items-center justify-center hover:bg-cyan-400 hover:text-black hover:border-cyan-400 duration-300">
+
+        <i class="ri-linkedin-fill"></i>
+
+      </a>
+
+      <a href="mailto:fahmidajothy123@gmail.com"
+        class="w-14 h-14 rounded-full border border-zinc-700 flex items-center justify-center hover:bg-cyan-400 hover:text-black hover:border-cyan-400 duration-300">
+
+        <i class="ri-mail-fill"></i>
+
+      </a>
+
+    </div>
+
+    <!-- CTA Button -->
+<div class="text-center mt-14">
+
+  <button onclick="openModal()"
+    class="inline-block bg-cyan-400 text-black px-10 py-5 rounded-2xl font-semibold hover:scale-105 duration-300 shadow-[0_0_30px_rgba(34,211,238,0.5)]">
+
+    Send Message
+
+  </button>
+
+</div>
+
+  </div>
+
+</section>
+<!-- ================= CONTACT MODAL ================= -->
+<div id="contactModal"
+  class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+
+  <div class="bg-zinc-900 text-white w-full max-w-lg p-8 rounded-2xl border border-zinc-700 relative">
+
+    <!-- Close Button -->
+    <button onclick="closeModal()"
+      class="absolute top-4 right-4 text-white text-xl">✖</button>
+
+    <h2 class="text-2xl font-bold mb-6 text-center text-cyan-400">
+      Send Message
+    </h2>
+
+    <form onsubmit="sendMessage(event)" class="space-y-4">
+
+      <input id="name" type="text" placeholder="Your Name"
+        class="w-full p-3 rounded-lg bg-black border border-zinc-700 text-white">
+
+      <input id="email" type="email" placeholder="Your Email"
+        class="w-full p-3 rounded-lg bg-black border border-zinc-700 text-white">
+
+      <textarea id="message" rows="4" placeholder="Your Message"
+        class="w-full p-3 rounded-lg bg-black border border-zinc-700 text-white"></textarea>
+
+      <button type="submit"
+        class="w-full bg-cyan-400 text-black py-3 rounded-lg font-semibold hover:bg-cyan-300">
+
+        Send
+
+      </button>
+
+    </form>
+
+  </div>
+</div>
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer
+    class="border-t border-zinc-800 py-8 text-center text-gray-500">
+
+    © 2026 Sheikh Fahmida Zaman. All Rights Reserved.
+
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+
+  <script>
+
+    // ================= MOBILE MENU =================
+
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+
+    // ================= SCROLL PROGRESS BAR =================
+
+    window.addEventListener("scroll", () => {
+
+      const totalHeight =
+        document.body.scrollHeight - window.innerHeight;
+
+      const progress =
+        (window.pageYOffset / totalHeight) * 100;
+
+      document.getElementById("progress-bar")
+        .style.width = progress + "%";
+
+    });
+    
+        // ================= TYPING EFFECT & PROFILE TILT =================
+    
+    // Typing Effect
+    const texts = ["ML & AI Researcher", "Web Developer", "Problem Solver"];
+    let count = 0;
+    let index = 0;
+    const typingElement = document.getElementById("typing");
+
+    function type() {
+      const currentText = texts[count];
+      typingElement.textContent = currentText.slice(0, ++index);
+
+      if (index === currentText.length) {
+        setTimeout(() => {
+          index = 0;
+          count = (count + 1) % texts.length;
+          type();
+        }, 2000);
+      } else {
+        setTimeout(type, 80);
+      }
+    }
+
+    // Mouse Tilt Effect on Profile Picture
+    const profileCard = document.getElementById("profile-card");
+    
+    document.addEventListener("mousemove", (e) => {
+      const x = (window.innerWidth / 2 - e.clientX) / 25;
+      const y = (window.innerHeight / 2 - e.clientY) / 25;
+      profileCard.style.transform = `perspective(1000px) rotateX(${y}deg) rotateY(${-x}deg)`;
+    });
+
+    // Initialize typing when page loads
+    window.addEventListener("load", () => {
+      type();
+    });
+    // ================= ACTIVE NAVBAR =================
+
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    window.addEventListener("scroll", () => {
+
+      let current = "";
+
+      sections.forEach(section => {
+
+        const sectionTop = section.offsetTop;
+
+        if (pageYOffset >= sectionTop - 300) {
+          current = section.getAttribute("id");
+        }
+
+      });
+
+      navLinks.forEach(link => {
+
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === `#${current}`) {
+          link.classList.add("active");
+        }
+
+      });
+
+    });
+
+    // ================= SCROLL REVEAL =================
+
+    ScrollReveal().reveal('section', {
+
+      distance: '60px',
+      duration: 1500,
+      easing: 'ease',
+      origin: 'bottom',
+      reset: false,
+      interval: 200
+
+    });
+    function openModal() {
+    document.getElementById("contactModal").classList.remove("hidden");
+  }
+
+  function closeModal() {
+    document.getElementById("contactModal").classList.add("hidden");
+  }
+
+  function sendMessage(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let message = document.getElementById("message").value;
+
+    if (!name || !email || !message) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    alert("Message sent successfully 🚀");
+
+    document.getElementById("name").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("message").value = "";
+
+    closeModal();
+  }
+    function toggleDark() {
+    document.documentElement.classList.toggle("dark");
+
+    // save preference
+    if (document.documentElement.classList.contains("dark")) {
+      localStorage.setItem("theme", "dark");
+    } else {
+      localStorage.setItem("theme", "light");
+    }
+  }
+
+  // load saved theme
+  window.addEventListener("load", () => {
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  });
+  
+  </script>
+
+</body>
+
+</html>
